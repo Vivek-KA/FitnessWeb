@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFlow - Exercise Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <img src=".vscode/logo.png" alt="FitFlow Logo" />
+                <h1>FitFlow</h1>
+               </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showPage('home')" class="nav-link">Home</a>
+                <a href="#" onclick="showPage('dashboard')" class="nav-link" id="dashLink" style="display:none;">Dashboard</a>
+                <a href="#" onclick="showPage('plans')" class="nav-link" id="plansLink" style="display:none;">Exercise Plans</a>
+                <a href="#" onclick="showPage('progress')" class="nav-link" id="progressLink" style="display:none;">Progress</a>
+                <a href="#" onclick="logout()" class="nav-link" id="logoutBtn" style="display:none;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h2>Welcome to FitFlow</h2>
+                <p>Your Personal Exercise Tracking Companion</p>
+                <p class="hero-subtitle">Plan your 6-day workout routine and monitor your fitness progress in real-time</p>
+                <div class="button-group" id="heroButtonGroup">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('login')" id="heroLoginBtn">Login</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('register')" id="heroRegisterBtn">Register Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2>Why Choose FitFlow?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📋</div>
+                        <h3>Exercise Plans</h3>
+                        <p>Create custom 6-day exercise routines tailored to your fitness goals</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Progress Tracking</h3>
+                        <p>Log your workouts and track your performance over time</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📈</div>
+                        <h3>Statistics</h3>
+                        <p>View detailed stats including total workouts, weekly activity, and streaks</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h3>Local Storage</h3>
+                        <p>All your data is stored securely in your browser - no account data on servers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section">
+            <div class="container">
+                <h2>How FitFlow Works</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Sign Up</h3>
+                        <p>Create your account in seconds with your username and email</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Plan Exercises</h3>
+                        <p>Add exercises for each day of your 6-day workout routine</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Track Progress</h3>
+                        <p>Log your completed workouts with sets, reps, and duration</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Monitor Stats</h3>
+                        <p>View your dashboard to see your fitness progress and streaks</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="benefits-section">
+            <div class="container">
+                <h2>Get Fit with FitFlow</h2>
+                <div class="benefits-content">
+                    <div class="benefits-text">
+                        <h3>Transform Your Fitness Journey</h3>
+                        <ul class="benefits-list">
+                            <li>✓ Stay organized with structured 6-day routines</li>
+                            <li>✓ Build consistent habits with streak tracking</li>
+                            <li>✓ Monitor your strength and endurance improvements</li>
+                            <li>✓ Customize exercises based on your preferences</li>
+                            <li>✓ Private data storage with no cloud dependencies</li>
+                            <li>✓ Simple and intuitive user interface</li>
+                        </ul>
+                    </div>
+                    <div class="benefits-image">
+                        <img src=".vscode/gym img.avif" alt="Fitness Illustration" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Start Your Fitness Journey?</h2>
+                <p>Join thousands of users tracking their fitness with FitFlow</p>
+                <div class="button-group" id="ctaButtonGroup">
+                    <button class="btn btn-primary btn-lg" onclick="showPage('register')" id="ctaRegisterBtn">Get Started Free</button>
+                    <button class="btn btn-outline btn-lg" onclick="showPage('login')" id="ctaLoginBtn">I Already Have an Account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 FitFlow. Track your fitness, achieve your goals.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page">
+        <div class="form-container">
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input type="text" id="regUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="regFullName">
+                </div>
+                <div class="form-group">
+                    <label>Age:</label>
+                    <input type="number" id="regAge">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+                <p>Already have an account? <a href="#" onclick="showPage('login')">Login here</a></p>
+            </form>
+            <div id="registerMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page">
+        <div class="form-container">
+            <h2>Login to FitFlow</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username:</label>
+                    <input  type="text"  id="loginUsername"  required
+                     oninput="this.value = this.value.replace(/[0-9]/g, '')">
+                </div>
+                <div class="form-group">
+                    <label>Password:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p>Don't have an account? <a href="#" onclick="showPage('register')">Register here</a></p>
+            </form>
+            <div id="loginMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page">
+        <div class="dashboard-container">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Workouts</h3>
+                    <p class="stat-number" id="totalWorkouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>This Week</h3>
+                    <p class="stat-number" id="weekWorkouts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Current Streak</h3>
+                    <p class="stat-number" id="currentStreak">0</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="loadStats()">Refresh Stats</button>
+        </div>
+    </div>
+
+    <!-- Exercise Plans Page -->
+    <div id="plans" class="page">
+        <div class="plans-container">
+            <h2>Exercise Plans</h2>
+            <button class="btn btn-success" onclick="showAddExerciseForm()">Add Exercise</button>
+            
+            <div id="addExerciseForm" class="hidden form-container" style="margin-top: 20px;">
+                <h3 id="exerciseFormTitle">Add New Exercise</h3>
+                <form id="exerciseForm">
+                    <div class="form-group">
+                        <label>Day (1-7):</label>
+                        <select id="dayNumber" required>
+                            <option value="">Select Day</option>
+                            <option value="1">Day 1 - Monday</option>
+                            <option value="2">Day 2 - Tuesday</option>
+                            <option value="3">Day 3 - Wednesday</option>
+                            <option value="4">Day 4 - Thursday</option>
+                            <option value="5">Day 5 - Friday</option>
+                            <option value="6">Day 6 - Saturday</option>
+                            <option value="7">Day 7 - Sunday</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                       <label>Exercise Name:</label>
+                        <select id="exerciseName" required>
+                            <option value="">Select Exercise</option>
+                            <option value="Pull Ups">Pull Ups</option>
+                            <option value="Bench Press">Bench Press</option>
+                            <option value="Squats">Squats</option>
+                            <option value="Deadlifts">Deadlifts</option>
+                            <option value="Shoulder Press">Shoulder Press</option>
+                            <option value="Lat Pulldown">Lat Pulldown</option>
+                            <option value="Seated Row">Seated Row</option>
+                            <option value="Chest Fly">Chest Fly</option>
+                            <option value="Bicep Curl">Bicep Curl</option>
+                            <option value="Tricep Pushdowns">Tricep Pushdowns</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sets:</label>
+                        <input type="number" id="sets" value="3">
+                    </div>
+                    <div class="form-group">
+                        <label>Reps:</label>
+                        <input type="number" id="reps" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Duration (minutes):</label>
+                        <input type="number" id="duration">
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" id="exerciseSubmitBtn">Add Exercise</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddExerciseForm()">Cancel</button>
+                        <button type="button" class="btn btn-secondary" id="cancelEditExerciseBtn" style="display: none;" onclick="cancelEditExercise()">Cancel Edit</button>
+                    </div>
+                </form>
+                <div id="exerciseMessage" class="message"></div>
+            </div>
+
+            <div id="exercisePlansList" class="plans-list"></div>
+        </div>
+    </div>
+
+    <!-- Progress Tracking Page -->
+    <div id="progress" class="page">
+        <div class="progress-container">
+            <h2>Log Progress</h2>
+            
+            <div class="form-container">
+                <h3 id="progressFormTitle">Log Today's Workout</h3>
+                <form id="progressForm">
+                    <div class="form-group">
+                        <label>Select Exercise:</label>
+                        <select id="planId" required>
+                            <option value="">Select Exercise</option>
+                            <option value="1">Pull Ups</option>
+                            <option value="2">Bench Press</option>
+                            <option value="3"> Squats</option>
+                            <option value="4">Deadlifts</option>
+                            <option value="5">Shoulder Press</option>
+                            <option value="6">Lat Pulldown</option>
+                            <option value="7">Seated Row</option>
+                            <option value="8">Chest Fly</option>
+                            <option value="9">Bicep Curl</option>
+                            <option value="10">Tricep Pushdowns</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date:</label>
+                        <input type="date" id="exerciseDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Sets Completed:</label>
+                        <input type="number" id="actualSets">
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Reps Completed:</label>
+                        <input type="number" id="actualReps">
+                    </div>
+                    <div class="form-group">
+                        <label>Actual Duration (minutes):</label>
+                        <input type="number" id="actualDuration">
+                    </div>
+                    <div class="form-group">
+                        <label>Notes:</label>
+                        <textarea id="notes" rows="3"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary" id="progressSubmitBtn">Log Progress</button>
+                        <button type="button" class="btn btn-secondary" id="cancelEditBtn" style="display: none;" onclick="cancelEditProgress()">Cancel</button>
+                    </div>
+                </form>
+                <div id="progressMessage" class="message"></div>
+            </div>
+
+            <h3>Recent Progress</h3>
+            <div id="progressList" class="progress-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
